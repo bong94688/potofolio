@@ -6,6 +6,8 @@ import { recordData } from '../../data/content/recordData';
 import { socialLink, EMAILL } from '../../utils/constant/constant';
 import { getIconUrl } from '../../utils/assets';
 import useModal from '../../hooks/useModal';
+import profile from '../../data/professionalProfile.json';
+import { DownloadLinks } from './Documents';
 
 /* ───────── 공통 헬퍼 ───────── */
 
@@ -39,35 +41,19 @@ export function Readme({ onOpen }: { onOpen: (id: string) => void }) {
       </h1>
       <p className="mt-2 font-mono text-lg md:text-xl text-ide-text">
         <span className="text-syn-key">const</span> <span className="text-syn-fn">role</span>{' '}
-        <span className="text-ide-dim">=</span> <span className="text-syn-str">'AI-Driven Backend Developer'</span>
+        <span className="text-ide-dim">=</span> <span className="text-syn-str">'{profile.role}'</span>
         <span className="text-ide-dim">;</span>
       </p>
 
       <p className="mt-8 font-mono text-sm md:text-[15px] leading-7 text-ide-dim max-w-2xl">
-        <span className="text-syn-cmt">/**</span>
+        <span className="text-ide-text">{profile.headline}</span>
         <br />
-        <span className="text-syn-cmt"> * AI를 파이프라인으로 설계해 rule.md · 검수 AI · 테스트 · 보고서로</span>
-        <br />
-        <span className="text-syn-cmt"> * 검증된 결과를 빠르게 만들어내는 개발자입니다.</span>
-        <br />
-        <span className="text-syn-cmt"> */</span>
+        <span className="text-ide-dim">{profile.summary}</span>
       </p>
 
-      {/* 스탯 */}
-      <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-        {[
-          { k: 'experience', v: '3y+' },
-          { k: 'projects', v: String(projectData.length) },
-          { k: 'companies', v: String(careerData.length) },
-          { k: 'stack', v: 'AI·BE·FE' },
-        ].map((s) => (
-          <div key={s.k} className="rounded-lg border border-ide-line bg-ide-bar/60 px-4 py-3">
-            <div className="text-2xl font-bold gradient-text">{s.v}</div>
-            <div className="text-xs text-ide-dim mt-1">{s.k}</div>
-          </div>
-        ))}
-      </div>
-
+      <div className="mt-7"><DownloadLinks /></div>
+      <div className="mt-8 mb-8 grid gap-4 md:grid-cols-2">{profile.highlights.map(item => <article key={item.title} className="rounded-xl border border-accent2/30 bg-ide-bar/60 p-5"><p className="text-xs text-accent2">{item.context}</p><h2 className="mt-2 text-lg font-bold text-ide-text">{item.title}</h2><p className="mt-3 text-sm leading-7 text-ide-dim">{item.text}</p></article>)}</div>
+      <p className="mt-6 text-xs leading-6 text-ide-dim">건국대학교 공학대학원 인공지능융합학과 · 재학 중</p>
       {/* 빠른 이동 */}
       <div className="mt-10">
         <p className="font-mono text-xs text-ide-dim mb-3">$ ls ./src</p>
@@ -77,6 +63,7 @@ export function Readme({ onOpen }: { onOpen: (id: string) => void }) {
             ['skills.json', '기술'],
             ['work.tsx', '프로젝트'],
             ['career.log', '경력'],
+            ['documents.pdf', '문서 다운로드'],
             ['contact.sh', '연락'],
           ].map(([id, label]) => (
             <button
@@ -144,6 +131,9 @@ export function Skills() {
 
   return (
     <div className="px-5 py-7 md:px-8 md:py-9">
+      <div className="mb-6 grid gap-3 sm:grid-cols-2">
+        {profile.skills.map((skill) => <div key={skill.category} className="rounded-lg border border-ide-line p-4"><h2 className="text-sm text-accent2 font-bold">{skill.category}</h2><p className="mt-2 text-xs leading-6 text-ide-dim">{skill.items}</p></div>)}
+      </div>
       <div className="rounded-xl border border-ide-line bg-ide-window/70 p-5 font-mono text-[13px] leading-7 overflow-x-auto scroll-thin">
         <div className="flex">
           <span className="w-8 shrink-0 text-ide-dim/50 select-none">1</span>
@@ -194,6 +184,14 @@ export function Work() {
   const { openModal } = useModal();
   return (
     <div className="px-5 py-7 md:px-8 md:py-9">
+      <div className="mt-8 mb-8 grid gap-4 md:grid-cols-2">{profile.highlights.map(item => <article key={item.title} className="rounded-xl border border-accent2/30 bg-ide-bar/60 p-5"><p className="text-xs text-accent2">{item.context}</p><h2 className="mt-2 text-lg font-bold text-ide-text">{item.title}</h2><p className="mt-3 text-sm leading-7 text-ide-dim">{item.text}</p></article>)}</div>
+      <p className="text-xs text-accent2">CURRENT WORK / 이엘온소프트</p>
+      <h2 className="mt-2 text-2xl font-bold text-ide-text">금융 시스템 개발 · 운영 개선</h2>
+      <p className="mt-3 mb-5 text-sm leading-7 text-ide-dim">업무 규칙, 데이터 정합성, 운영 안정성을 함께 고려합니다.</p>
+      <div className="grid gap-4 md:grid-cols-2 mb-10">
+        {profile.domains.map((domain) => <article key={domain.id} className="rounded-xl border border-accent2/20 bg-ide-bar/60 p-5"><p className="text-xs text-accent2">{domain.code}</p><h3 className="mt-2 text-lg font-bold text-ide-text">{domain.name}</h3><p className="mt-3 text-sm leading-6 text-ide-dim">{domain.summary}</p><ul className="mt-4 space-y-2">{domain.items.map(item => <li key={item} className="text-xs leading-6 text-ide-dim">· {item}</li>)}</ul><p className="mt-4 text-xs text-syn-str">{domain.focus}</p></article>)}
+      </div>
+      <h2 className="text-lg font-bold text-ide-text mb-4">개인 · 팀 프로젝트</h2>
       <p className="font-mono text-xs text-ide-dim mb-5">
         <Cmt>// {projectData.length} projects · 클릭하여 상세 보기</Cmt>
       </p>
@@ -218,7 +216,9 @@ export function Work() {
                 </span>
               ))}
             </div>
-            <div className="flex gap-2 pt-1 font-mono text-xs">
+            {p.depoloyurl && <a href={p.depoloyurl} target="_blank" rel="noreferrer" className="text-xs text-accent2 break-all underline underline-offset-4">{p.depoloyurl}</a>}
+            <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+              {p.depoloyurl && <a href={p.depoloyurl} target="_blank" rel="noreferrer" className="rounded-md border border-accent2/40 px-3 py-1.5 text-accent2">서비스 방문 ↗</a>}
               <button
                 onClick={() => openModal(p.name)}
                 className="rounded-md bg-grad px-3 py-1.5 text-white font-medium hover:shadow-glow-sm transition-shadow"
@@ -292,6 +292,9 @@ export function Career() {
           <LogItem key={i} {...r} />
         ))}
       </ul>
+      <h2 className="font-mono text-sm font-bold text-syn-key mt-8 mb-4">## Awards & Certification</h2>
+      <div className="space-y-4 text-sm text-ide-dim">{profile.awards.map(award => <p key={award.title}><span className="text-accent2">{award.date}</span> · {award.title}<br /><span className="text-ide-text">{award.result}</span></p>)}<p>{profile.certification}</p></div>
+      <div className="mt-8"><DownloadLinks /></div>
     </div>
   );
 }
@@ -347,6 +350,7 @@ export function Contact() {
           </a>
         ))}
       </div>
+      <div className="mt-6"><DownloadLinks /></div>
     </div>
   );
 }

@@ -1,12 +1,10 @@
 import { ProjectDetailDataT } from '../../../types/type';
 import { project1 } from './project1';
 import { project2 } from './project2';
-import { project4 } from './project4';
-import { project13 } from './project13';
+import { activeProjects } from './activeProjects';
 
 export const projectDetailData: ProjectDetailDataT[] = [
-  project13,
+  ...activeProjects,
   project2,
-  project4,
   project1,
 ];

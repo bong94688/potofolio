@@ -1,9 +1,18 @@
 import { project1 } from './projecsDetailDatas/project1';
 import { project2 } from './projecsDetailDatas/project2';
-import { project4 } from './projecsDetailDatas/project4';
-import { project13 } from './projecsDetailDatas/project13';
+import { activeProjects } from './projecsDetailDatas/activeProjects';
+import { ProjectDataT } from '../../types/type';
 
-export const projectData = [
+export const projectData: ProjectDataT[] = [
+  ...activeProjects.map((project) => ({
+    name: project.name,
+    type: 'team',
+    title: project.title,
+    subject: project.subtext,
+    tag: project.tag,
+    giturl: project.giturl,
+    depoloyurl: project.depoloyurl,
+  })),
   {
     name: project1.name,
     type: 'team',
@@ -14,15 +23,6 @@ export const projectData = [
     tag: project1.tag,
   },
   {
-    name: project4.name,
-    type: 'team',
-    title: project4.title,
-    subject: '커플들을 위해 특별히 제작된 Bit O 프로젝트는 관계를 강화하고, 중요한 순간들을 기념 할수있는 서비스입니다.',
-    tag: project4.tag,
-    imgurl: project4.imgurl,
-    giturl: project4.giturl,
-  },
-  {
     name: project2.name,
     type: 'team',
     title: project2.title,
@@ -30,13 +30,5 @@ export const projectData = [
     imgurl: project2.imgurl,
     giturl: project2.giturl,
     tag: project2.tag,
-  },
-  {
-    name: project13.name,
-    type: 'team',
-    title: project13.title,
-    subject: '현재 개발 중인 헬스 트래킹 앱입니다. (Bit-O Study 팀 프로젝트)',
-    tag: project13.tag,
-    giturl: project13.giturl,
   },
 ];

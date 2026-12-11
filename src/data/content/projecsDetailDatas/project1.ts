@@ -4,9 +4,9 @@ export const project1 = {
   pointcolor: 'before:bg-[#7c29a7]',
   title: '아이쇼핑 프로젝트',
   subtext:
-    '시각장애인을 위한 맞춤형 오프라인 쇼핑 지원 서비스로, 국민행복 서비스 발굴 창업경진대회(대상)와 법정부 창업경진대회 왕중왕전(국무총리상)을 수상한 프로젝트입니다. 사용자 편의성을 극대화하고, 효율적인 데이터 처리를 통해 혁신적인 서비스를 구현하였습니다.',
+    '시각장애인을 위한 맞춤형 오프라인 쇼핑 지원 서비스로, 국민행복서비스발굴대회 대상(보건복지부 장관상)과 범정부 공공데이터 활용 창업경진대회 왕중왕전 최우수상(국무총리상)을 수상한 프로젝트입니다. 사용자 인증, 설정 저장, 상품·매대 인식 결과 처리와 자연어 안내를 연결했습니다.',
   data: '2023.05 - 2023.11 약 6개월',
-  team: '기여도 50%',
+  team: 'Backend / AI',
   tag: ['SpringBoot', 'React','Flask','ncp','AI'],
   giturl: 'https://github.com/eye-I-shopping/eye-I-Shopping',
   imgurl: getImageUrl('eyes(I)shopping/eye(I)shoppingicon.webp'),
@@ -66,7 +66,7 @@ export const project1 = {
     {
       title: 'AI',
       detail: 
-        'YOLOv5 모델을 활용하여 텍스트와 사진 간의 관계를 효과적으로 분석 및 처리하기 위해 사용. 이미지 기반 데이터를 텍스트로 변환하거나 텍스트를 기반으로 이미지를 처리하는 기능을 구현하여 데이터 간의 상호 연관성을 강화.',
+        'YOLOv5 기반 상품·매대 객체 인식 결과를 처리하고 GPT 기반 안내 문장 생성과 연결했습니다. 객체 인식과 자연어 안내의 역할을 구분해 서비스에 연동했습니다.',
     }
   ],
   featinfo: [

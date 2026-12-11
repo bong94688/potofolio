@@ -1,97 +1,51 @@
-# 📸 심봉교 - 포토폴리오
+﻿# 심봉교 포트폴리오
 
-> AI를 파이프라인으로 설계해 **검증된 결과**를 빠르게 만들어내는 개발자입니다.
+금융 시스템을 개발하는 백엔드·풀스택 개발자 심봉교의 포트폴리오입니다.
 
-## 🤖 AI 활용 방식
+- 이엘온소프트: AML · FATCA/CRS · WLF · 책무구조도
+- 건국대학교 공학대학원 인공지능융합학과 재학 중
+- 진행 프로젝트: [헬쑤](https://health-app-five-iota.vercel.app), [위스키다모아](https://whisky-app-vert.vercel.app)
+- IDE 형태의 소개·기술·프로젝트·경력·문서 다운로드 화면
 
-- **rule.md**: 코딩 컨벤션·아키텍처·도메인 규칙을 문서로 고정해 AI 결과물의 일관성 확보
-- **검수 AI 분리**: 작성 AI와 검수 AI를 나눠 버그·보안·규칙 위반 교차 점검
-- **AI 테스트 파이프라인**: 테스트 생성 → 실행 → 실패 원인 분석·수정 자동 반복
-- **보고서 기반 운영**: 구현 → 검수보고서 → 수정 → 테스트 → 완료보고서, 반복 지적은 rule.md로 환류
+## 실행
 
-## 🌟 기술 스택
-
-- **빌드 도구**: Vite
-- **언어**: TypeScript
-- **프론트엔드**: React
-- **스타일링**: styled-components
-- **상태 관리**: Redux Toolkit
-- **애니메이션**: Framer Motion
-- **라우팅**: React Router
-- **배포 플랫폼**: Vercel
-
-## 🚀 배포 링크
-
-[심봉교 바로가기](https://potofolio-kappa.vercel.app/)
-
-## 🖥 로컬 개발 환경 설정
-
-### 1. 프로젝트 클론
-```bash
-git clone https://github.com/bong94688/potofolio.git
-cd potofolio
-```
-
-### 2. 의존성 설치
-```bash
-npm install
-```
-
-### 3. 개발 서버 실행
-```bash
+```sh
+npm ci
 npm run dev
-```
-
-- 애플리케이션은 기본적으로 `http://localhost:3000`에서 실행됩니다.
-
-### 4. 프로덕션 빌드
-```bash
 npm run build
 ```
 
-## 📂 폴더 구조
-```
-potofolio/
-├── src/
-│   ├── assets/      # 이미지 및 기타 정적 파일
-│   ├── components/  # 재사용 가능한 컴포넌트
-│   ├── data/        # 정적 데이터 (경력, 콘텐츠 등)
-│   ├── hooks/       # 커스텀 훅
-│   ├── pages/       # 페이지별 컴포넌트
-│   ├── store/       # Redux 스토어 설정
-│   ├── styles/      # 전역 스타일 및 테마
-│   ├── types/       # 타입 정의
-│   ├── utils/       # 유틸리티 함수
-│   ├── App.tsx      # 메인 앱 구성 파일
-│   └── main.tsx     # 진입점
-├── public/          # 정적 파일
-├── vite.config.ts   # Vite 설정
-└── package.json     # 프로젝트 설정 및 의존성 관리
+개발 서버 기본 주소는 `http://localhost:3000`입니다.
+
+## 이력서와 포트폴리오
+
+사이트 첫 화면의 다운로드 버튼 또는 `documents.pdf` 메뉴에서 열거나 다운로드할 수 있습니다.
+
+- [이력서 PDF · 2쪽](public/documents/sim-bonggyo-resume.pdf)
+- [포트폴리오 PDF · 8쪽](public/documents/sim-bonggyo-portfolio.pdf)
+- [이력서 HTML](public/documents/sim-bonggyo-resume.html)
+- [포트폴리오 HTML](public/documents/sim-bonggyo-portfolio.html)
+
+프로필·경력·학력·진행 프로젝트의 공통 데이터는 `src/data/professionalProfile.json`입니다. 사이트와 문서 생성기가 이 데이터를 함께 사용합니다. 문서를 변경하려면 데이터와 `scripts/documents/build.mjs`, `scripts/documents/document.css`를 수정한 다음 실행하세요.
+
+```sh
+npm run documents:build
+npm run build
 ```
 
-## ✨ 주요 라이브러리
+PDF 생성에는 로컬 Google Chrome이 필요합니다. 생성기는 페이지 넘침과 이미지 로딩을 확인한 후 텍스트 선택 및 링크 클릭이 가능한 PDF, HTML 원본, 표지 미리보기를 `public/documents/`에 저장합니다. 일반 배포 빌드는 저장된 문서를 복사하므로 Chrome이 필요하지 않습니다.
 
-- **React**: UI 개발을 위한 JavaScript 라이브러리
-- **TypeScript**: 정적 타입을 지원하는 JavaScript 슈퍼셋
-- **styled-components**: CSS-in-JS 스타일링 라이브러리
-- **Redux Toolkit**: 효율적인 상태 관리 라이브러리
-- **Framer Motion**: React 애니메이션 라이브러리
-- **React Router**: 클라이언트 사이드 라우팅 라이브러리
+`public/documents/assets/`의 헬쑤·위스키다모아 이미지는 2026-12-11 공개 화면 캡처입니다. 헬쑤는 로그인 후 이용하는 서비스여서 공개 로그인 화면을 사용했습니다.
 
-## 📜 업데이트 내역
+## 자료 기준
 
-- **v1.0.0** - 초기 릴리스 (2025.01.13)
-  - Vite, TypeScript, React 기반 기본 UI 설계
-  - Vercel을 통해 첫 배포 완료
+2026-12-11 기준으로 기존 소스, `docs/Backend_Developer__심봉교.pdf`, `docs/포토폴리오 전체.pdf`를 대조했습니다. 이엘온소프트 업무는 기존 경력 데이터, 대학원 재학은 사용자 확인을 반영했습니다. 헬쑤·위스키다모아는 해당 저장소의 기능·구조·배포 설정과 공개 서비스 주소를 확인했습니다.
 
-## 🤝 기여 방법
+- 측정 조건이 없는 기존 개선율·기여율은 새 문서에 기재하지 않았습니다.
+- 사용자 확인으로 모든 회사 경력을 정규직으로 표기했습니다.
+- WLF는 고도화 업무로 명시했습니다. 파츠몰은 이벤트 동시 접속자 1만 명 초과로 서버 과부하가 발생하는 상황에서 Redis 대기열을 작동시킨 경험을 반영했습니다. 이 수치는 부하 테스트로 입증한 처리 용량이나 개선 성과를 의미하지 않습니다.
+- 학점은행제 컴퓨터공학 학사를 반영했습니다. 취득 연월은 확인되지 않아 기재하지 않았습니다.
+- 수상은 사용자 확인에 따라 국민행복서비스발굴대회 대상(보건복지부 장관상), 범정부 공공데이터 활용 창업경진대회 왕중왕전 최우수상(국무총리상)으로 통일했습니다.
+- 커플앱은 현행 프로젝트 목록과 새 문서에서 제외했습니다. 기존 PDF 및 과거 원본은 보존합니다.
 
-1. 이 저장소를 포크합니다.
-2. 새로운 브랜치를 생성합니다. (`git checkout -b feature/새로운기능`)
-3. 변경 사항을 커밋합니다. (`git commit -m '새로운 기능 추가'`)
-4. 브랜치에 푸시합니다. (`git push origin feature/새로운기능`)
-5. Pull Request를 작성합니다.
-
-## 📧 문의
-
-궁금한 사항이나 제안 사항은 [이메일](mailto:simbonggyo@gmail.com)로 연락 주세요.
+기술: React · TypeScript · Vite · Tailwind CSS · styled-components · Redux Toolkit.

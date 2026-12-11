@@ -1,4 +1,4 @@
-export const UPDATE_DATA = '25. 1. 089';
+export const UPDATE_DATA = '2026.12.11';
 export const EMAILL = 'simbonggyo@gmail.com';
 
 export const OPACITY_0 = { opacity: 0 };

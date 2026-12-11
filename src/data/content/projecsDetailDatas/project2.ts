@@ -6,7 +6,7 @@ export const project2 = {
   subtext:
     '사회적 가치를 실현하고 소상공인의 경쟁력을 강화하기 위해 개발된 플랫폼입니다. 온라인과 오프라인 환경의 융합을 통해 소상공인의 편리한 판매를 돕고 사용자 경험을 최적화합니다.',
   data: '2023.11 - 2024.02',
-  team: '기여도 70%',
+  team: 'Backend',
   tag: ['SpringBoot', 'React', 'ncp'],
   giturl: 'https://github.com/bitcampprettytiger/mukjachi',
   imgurl: getImageUrl('mukjachi/mukjachiicon.webp'),

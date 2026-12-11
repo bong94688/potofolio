@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Readme, About, Skills, Work, Career, Contact } from './panels';
 import { socialLink, EMAILL } from '../../utils/constant/constant';
+import Documents from './Documents';
 
 type FileDef = {
   id: string;
@@ -14,6 +15,7 @@ const FILES: FileDef[] = [
   { id: 'skills.json', ext: 'json', label: '기술 스택' },
   { id: 'work.tsx', ext: 'tsx', label: '프로젝트' },
   { id: 'career.log', ext: 'log', label: '경력 · 학력' },
+  { id: 'documents.pdf', ext: 'pdf', label: '이력서 · 포트폴리오 다운로드' },
   { id: 'contact.sh', ext: 'sh', label: '연락처' },
 ];
 
@@ -23,10 +25,11 @@ const EXT_COLOR: Record<string, string> = {
   tsx: 'text-syn-key',
   log: 'text-syn-str',
   sh: 'text-syn-tag',
+  pdf: 'text-accent2',
 };
 
 function FileIcon({ ext }: { ext: string }) {
-  const label: Record<string, string> = { md: 'M↓', json: '{}', tsx: 'TS', log: '≡', sh: '$_' };
+  const label: Record<string, string> = { md: 'M↓', json: '{}', tsx: 'TS', log: '≡', sh: '$_', pdf: '↓' };
   return (
     <span className={`shrink-0 w-5 text-[10px] font-bold ${EXT_COLOR[ext] || 'text-ide-dim'}`}>{label[ext] || '•'}</span>
   );
@@ -35,7 +38,7 @@ function FileIcon({ ext }: { ext: string }) {
 /* 하단 통합 터미널 — 타이핑 효과 */
 function TerminalBar() {
   const seq = [
-    { cmd: 'whoami', out: '심봉교 — AI-Driven Backend Developer' },
+    { cmd: 'whoami', out: '심봉교 — 금융 시스템 Backend · Full-Stack Developer' },
     { cmd: 'cat rule.md', out: '규칙은 문서로, 검수는 AI로, 판단은 사람이.' },
     { cmd: 'ai pipeline --status', out: '구현 → 검수보고서 → 테스트 → 완료보고서 ✓' },
   ];
@@ -109,6 +112,7 @@ export default function IdeApp() {
       case 'skills.json': return <Skills />;
       case 'work.tsx': return <Work />;
       case 'career.log': return <Career />;
+      case 'documents.pdf': return <Documents />;
       case 'contact.sh': return <Contact />;
       default: return <Readme onOpen={openFile} />;
     }
@@ -158,6 +162,9 @@ export default function IdeApp() {
                     <li key={f.id}>
                       <button
                         onClick={() => openFile(f.id)}
+                        title={f.label}
+                        aria-label={f.label}
+                        aria-current={active === f.id ? 'page' : undefined}
                         className={`group w-full flex items-center gap-2 px-2 py-1.5 rounded-md transition-colors ${
                           active === f.id ? 'bg-ide-active text-ide-text' : 'text-ide-dim hover:bg-ide-active/60 hover:text-ide-text'
                         }`}
@@ -186,6 +193,9 @@ export default function IdeApp() {
                 <button
                   key={f.id}
                   onClick={() => openFile(f.id)}
+                  title={f.label}
+                  aria-label={f.label}
+                  aria-current={active === f.id ? 'page' : undefined}
                   className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs whitespace-nowrap transition-colors ${
                     active === f.id ? 'bg-ide-active text-ide-text border border-ide-line' : 'text-ide-dim'
                   }`}

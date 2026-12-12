@@ -22,7 +22,7 @@ npm run build
 사이트 첫 화면의 다운로드 버튼 또는 `documents.pdf` 메뉴에서 열거나 다운로드할 수 있습니다.
 
 - [이력서 PDF · 2쪽](public/documents/sim-bonggyo-resume.pdf)
-- [포트폴리오 PDF · 8쪽](public/documents/sim-bonggyo-portfolio.pdf)
+- [포트폴리오 PDF · 11쪽](public/documents/sim-bonggyo-portfolio.pdf)
 - [이력서 HTML](public/documents/sim-bonggyo-resume.html)
 - [포트폴리오 HTML](public/documents/sim-bonggyo-portfolio.html)
 
@@ -37,6 +37,12 @@ PDF 생성에는 로컬 Google Chrome이 필요합니다. 생성기는 페이지
 
 `public/documents/assets/`의 헬쑤·위스키다모아 이미지는 2026-12-11 공개 화면 캡처입니다. 헬쑤는 로그인 후 이용하는 서비스여서 공개 로그인 화면을 사용했습니다.
 
+파트존 화면은 2026-12-12 공개 모바일 웹의 정비 서비스 목록과 정비소 검색을 캡처했습니다. 출처는 https://www.partzone.co.kr/reservation/service-list 및 https://www.partzone.co.kr/repair-shop 입니다. 현재 공개 화면은 재직 당시 버전과 다를 수 있으며, ERP 내부 화면과 로그인 후 결제 화면은 포함하지 않았습니다.
+
+문서 하나만 생성하려면 `npm run documents:build -- resume` 또는 `npm run documents:build -- portfolio`를 사용합니다. PDF 뷰어가 파일을 잠근 경우 해당 PDF 창을 닫은 뒤 실행하세요.
+
+EMS 구조도는 사용자 설명을 바탕으로 `scripts/documents/ems-diagram.mjs`에서 생성합니다. 서비스 서버 Agent, MQTT PUB/SUB, Collector·DB·CLI·HA·API 프로세스, EMS A/B 서버의 DB 이중화를 표현했습니다. Broker 배치·DB 이중화 제품·Active/Standby 역할은 확인되지 않아 지정하지 않았습니다. 구조도는 가독성을 위해 A4 가로 페이지로 제공합니다.
+
 ## 자료 기준
 
 2026-12-11 기준으로 기존 소스, `docs/Backend_Developer__심봉교.pdf`, `docs/포토폴리오 전체.pdf`를 대조했습니다. 이엘온소프트 업무는 기존 경력 데이터, 대학원 재학은 사용자 확인을 반영했습니다. 헬쑤·위스키다모아는 해당 저장소의 기능·구조·배포 설정과 공개 서비스 주소를 확인했습니다.
@@ -46,6 +52,7 @@ PDF 생성에는 로컬 Google Chrome이 필요합니다. 생성기는 페이지
 - WLF는 고도화 업무로 명시했습니다. 파츠몰은 이벤트 동시 접속자 1만 명 초과로 서버 과부하가 발생하는 상황에서 Redis 대기열을 작동시킨 경험을 반영했습니다. 이 수치는 부하 테스트로 입증한 처리 용량이나 개선 성과를 의미하지 않습니다.
 - 학점은행제 컴퓨터공학 학사를 반영했습니다. 취득 연월은 확인되지 않아 기재하지 않았습니다.
 - 수상은 사용자 확인에 따라 국민행복서비스발굴대회 대상(보건복지부 장관상), 범정부 공공데이터 활용 창업경진대회 왕중왕전 최우수상(국무총리상)으로 통일했습니다.
+- 사용자 확인으로 아이페이지온 업무를 EMS 시스템 개발, 파츠몰 업무를 파트존 ERP 페이지·정비·결제 모듈 개발로 명시했습니다.
 - 커플앱은 현행 프로젝트 목록과 새 문서에서 제외했습니다. 기존 PDF 및 과거 원본은 보존합니다.
 
 기술: React · TypeScript · Vite · Tailwind CSS · styled-components · Redux Toolkit.

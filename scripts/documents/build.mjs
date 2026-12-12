@@ -23,6 +23,7 @@ const domain = d => `<article class="card white"><div class="label">${esc(d.code
 const image = async (file) => `data:image/webp;base64,${(await fs.readFile(path.join(root,'src/assets/images',file))).toString('base64')}`;
 const architecture = await image('eyes(I)shopping/architecture.webp');
 const service = await image('eyes(I)shopping/service2.webp');
+const portrait = await image('jieun_img.webp');
 const activePages = await Promise.all(profile.activeProjects.map(async (project, index) => {
   const screenshot = `data:image/png;base64,${(await fs.readFile(path.join(out,`assets/${project.id}.png`))).toString('base64')}`;
   return `<div class="active-project"><div class="kicker">0${5+index} / ACTIVE PROJECT</div><h2>${esc(project.title)}</h2><p class="lead">${esc(project.subtitle)}<br><span style="font-size:9pt">${esc(project.period)}</span></p>
@@ -31,17 +32,20 @@ const activePages = await Promise.all(profile.activeProjects.map(async (project,
     <div class="callout" style="margin-bottom:0;padding:3mm 5mm"><p style="font-size:8.5pt"><strong>서비스</strong> <a href="${project.url}">${project.url} ↗</a><br><strong>GitHub</strong> <a href="${project.github}">${project.github} ↗</a></p></div></div>`;
 }));
 const resumeCareerItems = [
- ['AML·FATCA/CRS·WLF·책무구조도 시스템 기능 개발 및 유지보수', 'WLF 수집·정제·변경분 반영, 매칭·결과 관리와 배치 쿼리·인덱스 개선'],
- ['이벤트 동시 접속자 1만 명 초과로 서버 과부하 발생 시 Redis 대기열 기반 진입 제어', '폴링·진입 간격 및 연결 대기열 튜닝, ERP·B2B/B2C 기능 개발'],
- ['KT 메시지 게이트웨이 초기화 기능 세분화, Redis 캐싱 및 관리자 화면 개발', 'CMCPTX CLI 블록 개발, Parent–Child 관계 기반 RDB 정규화'],
- ['시각장애인 쇼핑 지원 서비스의 인증·사용자 설정·인식 결과 처리 API 개발', 'GPT 기반 안내 문장 생성과 상품·매대 인식 결과 연계'],
+ ['AML·FATCA/CRS·책무구조도 개발, WLF 수집·매칭·배치 고도화'],
+ ['이벤트 1만 명 초과 과부하 시 Redis 대기열 진입 제어, ERP·커머스 개발'],
+ ['KT 게이트웨이 운영 기능·Redis 캐싱, CMCPTX CLI 개발·RDB 정규화'],
+ ['시각장애인 쇼핑 지원 서비스의 인증·설정·인식 API 및 GPT 안내 연계'],
 ];
+const overviewJob = (j,i) => `<article class="overview-job"><div class="job-head"><div><h3>${esc(j.company)}</h3><span class="overview-role">${esc(j.role.replace('Startup Team · Co-Founder / Backend Lead','공동창업 · Backend Lead'))}</span></div><time>${esc(j.period)}</time></div><p>${esc(resumeCareerItems[i][0])}</p></article>`;
 const resume = [
-  `<div class="resume-overview"><div class="resume-heading"><div><div class="kicker">JAVA / SPRING BACKEND DEVELOPER</div><h1>심봉교<span class="accent">.</span></h1></div><div class="resume-contact"><a href="mailto:${profile.email}"><b>이메일</b> ${profile.email}</a><a href="${profile.github}"><b>GitHub</b> github.com/bong94688</a><a href="${profile.blog}"><b>블로그</b> velog.io/@bong9468</a></div></div>
-   <p class="summary">금융 컴플라이언스 시스템 개발과 WLF 고도화, Redis 대기열 기반 이벤트 진입 제어를 경험한 Java·Spring 백엔드 개발자입니다.</p>
-   ${section('경력 요약 · 전체 정규직',profile.careers.map((j,i)=>job({...j,items:resumeCareerItems[i]})).join(''))}
-   <div class="grid overview-bottom"><div>${section('학력',education())}</div><div>${section('핵심 기술',profile.skills.slice(0,3).map(s=>`<div class="compact-skill"><b>${esc(s.category)}</b><p>${esc(s.items)}</p></div>`).join(''))}${section('자격',`<p class="compact-copy"><strong>${esc(profile.certification)}</strong></p>`)}</div></div>
-   ${section('주요 수상',`<div class="grid">${profile.awards.map(a=>`<div class="compact-award"><b>${esc(a.title)}</b><p>${esc(a.result)} · ${esc(a.date)}</p></div>`).join('')}</div>`)}
+  `<div class="resume-overview"><div class="resume-heading"><img class="resume-portrait" src="${portrait}" alt="심봉교 프로필 사진"><div class="resume-name"><div class="kicker">JAVA / SPRING BACKEND DEVELOPER</div><h1>심봉교<span class="accent">.</span></h1></div><div class="resume-contact"><a href="mailto:${profile.email}"><b>이메일</b> ${profile.email}</a><a href="${profile.github}"><b>GitHub</b> github.com/bong94688</a><a href="${profile.blog}"><b>블로그</b> velog.io/@bong9468</a></div></div>
+   <p class="summary">금융 시스템·WLF 고도화와 Redis 대기열 기반 진입 제어를 경험한 백엔드 개발자</p>
+   ${section('경력',profile.careers.map(overviewJob).join(''))}
+   ${section('핵심 기술',profile.skills.slice(0,3).map(s=>`<div class="overview-line"><b>${esc(s.category)}</b><p>${esc(s.items)}</p></div>`).join(''))}
+   ${section('학력',profile.education.map(e=>`<div class="overview-line"><b>${esc(e.school)}</b><p>${esc(e.major)} · <strong>${esc(e.status)}</strong></p></div>`).join(''))}
+   ${section('자격',`<p class="compact-copy">${esc(profile.certification)}</p>`)}
+   ${section('수상',profile.awards.map(a=>`<div class="overview-award"><b>${esc(a.title)}</b><p>${esc(a.result)} · ${esc(a.date)}</p></div>`).join(''))}
    </div>`,
   `<div class="kicker">SELECTED EXPERIENCE / PROJECTS</div><h2>주요 업무와 프로젝트</h2>
    ${section('최근 경력 · 상세 업무',profile.careers.slice(0,2).map(job).join(''))}

@@ -1,7 +1,7 @@
 import profile from '../../data/professionalProfile.json';
 
 const documents = [
-  { id: 'resume', title: '이력서', pages: '2쪽', description: '첫 페이지에 연락처·전체 경력·기술·학력·자격·수상을, 두 번째 페이지에 상세 업무와 프로젝트를 담았습니다.' },
+  { id: 'resume', title: '이력서', pages: '2쪽', description: '첫 페이지에 연락처·전체 경력·기술·학력·자격·수상을, 두 번째 페이지에 네 회사의 상세 경력을 담았습니다.' },
   { id: 'portfolio', title: '포트폴리오', pages: '13쪽', description: '이엘온소프트·파츠몰·아이페이지온·아이쇼핑의 담당 업무와 헬쑤·위스키다모아 프로젝트를 소개합니다.' },
 ];
 const documentUrl = (name: string) => `${import.meta.env.BASE_URL}documents/sim-bonggyo-${name}`;

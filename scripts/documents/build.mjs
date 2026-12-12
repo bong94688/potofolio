@@ -54,9 +54,8 @@ const resume = [
    ${section('수상',profile.awards.map(a=>`<div class="overview-award"><b>${esc(a.title)}</b><p>${esc(a.result)} · ${esc(a.date)}</p></div>`).join(''))}
    ${section('진행 프로젝트',profile.activeProjects.map(p=>`<div class="resume-project-line"><b>${esc(p.title)}</b><span>${esc(p.tags.join(' · '))}</span><a href="${p.url}">${p.url}</a></div>`).join(''))}
    </div>`,
-  `<div class="kicker">SELECTED EXPERIENCE / PROJECTS</div><h2>주요 업무와 프로젝트</h2>
-   ${section('최근 경력 · 상세 업무',profile.careers.slice(0,2).map(job).join(''))}
-   ${section('진행 중인 프로젝트',`<div class="grid">${profile.activeProjects.map(project=>`<div class="card"><h3>${esc(project.title)}</h3><p>${esc(project.summary)}</p>${chips(project.tags)}<a class="full-link" href="${project.url}">${project.url} ↗</a><br><a class="full-link" href="${project.github}">${project.github} ↗</a></div>`).join('')}</div>`)}
+  `<div class="kicker">CAREER DETAILS</div><h2>상세 경력</h2>
+   ${section('경력 · 상세 업무',profile.careers.map((c,i)=>job(i===3?{...c,items:[...c.items,'국민행복서비스발굴대회 대상(보건복지부 장관상), 범정부 왕중왕전 최우수상(국무총리상)']}:c)).join(''))}
    ${section('교육',list(profile.training))}
    ${section('연락처',contact())}`
 ];

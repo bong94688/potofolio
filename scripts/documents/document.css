@@ -20,3 +20,19 @@
 
 .ems-roles{margin-top:3mm;padding:3mm 4mm;background:var(--soft)}.ems-roles h3{font-size:11pt;margin-bottom:2mm}.ems-roles p{font-size:9pt}.architecture-page{page:ems-landscape;width:297mm;height:210mm;padding:5mm 17mm 12mm}.architecture-page .top{margin-bottom:2mm;padding-bottom:2mm}.architecture-title{display:flex;justify-content:space-between;align-items:baseline;gap:5mm}.architecture-title h2{font-size:16pt;margin:0}.architecture-title span{font-size:8pt;color:var(--muted)}.architecture-diagram{display:block;width:245mm;margin:1mm auto 0}.architecture-page .footer{bottom:4mm;padding-top:1mm}@page ems-landscape{size:A4 landscape;margin:0}
 .ems-roles{margin-top:2mm;padding:2mm 4mm}
+
+.career-timeline svg{display:block;width:100%;height:auto}.resume .career-timeline{margin:1mm 0 2mm}
+/* Editorial hierarchy shared across downloadable documents. */
+:root{--ink:#183247;--muted:#506475;--teal:#237c78;--line:#e2e9ef;--soft:#f2f5f8}
+.page:before{height:1.2mm}.top{border:0;margin-bottom:6mm}.footer{border:0}.section-title:after{display:none}.section-title{color:var(--teal);font-size:11pt;letter-spacing:0}
+.portfolio h2{font-size:25pt;line-height:1.3;letter-spacing:-1.1px;margin-top:4mm}.portfolio .lead{font-size:10pt;line-height:1.7;margin-bottom:5mm}
+.number-row{border:0;padding:3.5mm 0;grid-template-columns:9mm 1fr;gap:3mm}.number-row .number{font-size:14pt;background:var(--soft);border-radius:50%;width:8mm;height:8mm;display:flex;align-items:center;justify-content:center}.number-row h3{font-size:11.5pt;margin-bottom:1.5mm}.number-row p{line-height:1.75;font-size:9.5pt}
+.card{border:0;border-radius:3mm}.callout{border:0;border-radius:3mm;padding:4mm 5mm}.callout h3{font-size:11pt}.callout p{font-size:9.5pt}.chip{border:0;background:var(--soft);border-radius:8mm;padding:1.5mm 3mm}
+.process-visual{margin:4mm 0}.process-visual svg{display:block;width:100%;height:auto}.result-strip{margin:4mm 0;padding:4mm 5mm;background:#eaf4ef;border-radius:3mm}.result-strip>span{display:block;color:var(--teal);font-size:8pt;margin-bottom:1mm}.result-strip strong{font-size:11pt;display:block}.result-strip p{font-size:8pt;margin-top:1.5mm}
+.domain-map{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:5mm 0}.domain-map article{background:var(--soft);border-radius:3mm;padding:5mm}.domain-map h3{font-size:13pt;margin:2mm 0}.domain-map p{font-size:9.5pt}.domain-map strong{display:block;color:var(--teal);font-size:8.5pt;margin-top:4mm}
+.cover{background:#183247}.cover .hero-title{font-size:32pt;line-height:1.4;margin:8mm 0 5mm}.cover .rule{display:none}.cover-path{display:flex;align-items:center;justify-content:space-between;background:#234358;padding:4mm;border-radius:3mm;margin:7mm 0;font-size:9pt}.cover-path b{color:#73e1d5}.cover .cover-index div{border:0}.cover .cover-index{gap:2mm 7mm}.cover .name{margin-top:6mm}
+.portfolio .award{border:0;background:#f2f5f8;border-radius:2mm;padding:3mm 4mm;margin-top:2mm}.portfolio .award span{font-weight:700}
+.resume-overview .summary{border:0;background:var(--soft);padding:2.5mm 3mm;border-radius:2mm}.resume .section-title{font-size:10.5pt}.resume-overview .section{margin-top:3mm}.resume-overview .overview-line{padding:1mm 0}.resume-overview .overview-award{padding:1mm 0}.resume .career-timeline{margin:1mm 0 2mm}.resume-portrait{border:0;border-radius:2mm}.resume .overview-line b{color:#344d62}
+.active-project .number-row{padding:2mm 0}.active-project .process-visual{margin:3mm 0}.active-project .process-visual svg{max-height:22mm}.architecture-title h2{font-size:16pt}
+@media screen and (max-width:800px){body{overflow-x:auto}}
+.resume-overview .section{margin-top:2.5mm}

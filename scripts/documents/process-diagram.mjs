@@ -1,0 +1,5 @@
+﻿const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function processDiagram(items, title) {
+  const width=1000, nodeWidth=(width-32-(items.length-1)*30)/items.length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 146" role="img" aria-label="${escape(title)}"><style>text{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif}</style><rect width="1000" height="146" rx="16" fill="#f3f6fa"/>${items.map((s,i)=>{const x=16+i*(nodeWidth+30);return `${i?`<path d="M${x-23} 76h15m-5-5 5 5-5 5" fill="none" stroke="#8b9db1" stroke-width="2"/>`:''}<rect x="${x}" y="16" width="${nodeWidth}" height="114" rx="12" fill="${i===items.length-1?'#18374b':'#fff'}"/><text x="${x+17}" y="46" font-size="17" font-weight="700" fill="${i===items.length-1?'#91dbcf':'#64849b'}">0${i+1}</text><text x="${x+17}" y="88" font-size="22" font-weight="700" fill="${i===items.length-1?'#fff':'#213b4e'}">${escape(s)}</text>`;}).join('')}</svg>`;
+}

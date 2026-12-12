@@ -22,7 +22,7 @@ npm run build
 사이트 첫 화면의 다운로드 버튼 또는 `documents.pdf` 메뉴에서 열거나 다운로드할 수 있습니다.
 
 - [이력서 PDF · 2쪽](public/documents/sim-bonggyo-resume.pdf)
-- [포트폴리오 PDF · 11쪽](public/documents/sim-bonggyo-portfolio.pdf)
+- [포트폴리오 PDF · 12쪽](public/documents/sim-bonggyo-portfolio.pdf)
 - [이력서 HTML](public/documents/sim-bonggyo-resume.html)
 - [포트폴리오 HTML](public/documents/sim-bonggyo-portfolio.html)
 
@@ -56,3 +56,7 @@ EMS 구조도는 사용자 설명을 바탕으로 `scripts/documents/ems-diagram
 - 커플앱은 현행 프로젝트 목록과 새 문서에서 제외했습니다. 기존 PDF 및 과거 원본은 보존합니다.
 
 기술: React · TypeScript · Vite · Tailwind CSS · styled-components · Redux Toolkit.
+
+2026-12-12 시각 구성 개편: 재직 월에 비례한 경력 연표를 이력서 첫 장·포트폴리오·웹에 공통 적용했습니다. `career-timeline.mjs`는 기간·업무·짧은 결과를, `process-diagram.mjs`는 구현 흐름을 SVG로 생성합니다. 금융 업무는 영역별 지도, EMS는 변경 전후와 서버 구조, 프로젝트는 화면·데이터 흐름 순서로 읽도록 구성했습니다.
+
+성과의 근거 범위: WLF 조회·결과 관리, Redis FIFO·토큰 기반 진입 제어, EMS 대상별 초기화는 기존 이력 자료와 사용자 설명에 있는 구현 결과입니다. 수상명은 사용자 확인 기준입니다. 고객사 소스·운영 로그·상장 원본을 새로 검증한 것으로 표현하지 않으며, 성능 개선율이나 매출 기여 수치를 추정하지 않습니다.

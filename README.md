@@ -22,7 +22,7 @@ npm run build
 사이트 첫 화면의 다운로드 버튼 또는 `documents.pdf` 메뉴에서 열거나 다운로드할 수 있습니다.
 
 - [이력서 PDF · 2쪽](public/documents/sim-bonggyo-resume.pdf)
-- [포트폴리오 PDF · 12쪽](public/documents/sim-bonggyo-portfolio.pdf)
+- [포트폴리오 PDF · 13쪽](public/documents/sim-bonggyo-portfolio.pdf)
 - [이력서 HTML](public/documents/sim-bonggyo-resume.html)
 - [포트폴리오 HTML](public/documents/sim-bonggyo-portfolio.html)
 

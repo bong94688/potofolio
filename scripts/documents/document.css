@@ -7,3 +7,6 @@
 .resume .section{margin-top:3mm}.resume .education{padding:1.5mm 0}.resume .job{padding:2mm 0}.portfolio .education{padding:2mm 0}.portfolio .education b{font-size:10pt}.portfolio .education p{font-size:9pt}
 @media print{body{background:#fff}.page{margin:0}}
 .portfolio:last-child .section{margin-top:4mm}.portfolio:last-child .job{padding:3mm 0}
+
+.resume-heading{display:flex;justify-content:space-between;gap:6mm;align-items:center}.resume-contact{display:flex;flex-direction:column;gap:1.5mm;font-size:9pt}.resume-contact b{display:inline-block;width:13mm;color:var(--teal)}.resume-overview .summary{padding:3mm 0;border-bottom:1px solid var(--line);margin:3mm 0;font-size:10pt}.resume-overview .section{margin-top:3mm}.resume-overview .job{padding:2.5mm 0}.resume-overview .job li{margin-bottom:0.7mm}.resume-overview .section-title{margin-bottom:2mm}.overview-bottom{gap:7mm}.compact-skill{padding:1.5mm 0;border-top:1px solid var(--line)}.compact-skill b{font-size:8pt;color:var(--teal)}.compact-skill p,.compact-copy,.compact-award p{font-size:9pt}.compact-award b{display:block;font-size:9pt}.compact-award p{color:var(--teal);margin-top:1mm}
+.page.resume{padding-top:12mm}.resume .top{margin-bottom:4mm}.resume-overview .job{padding:1.5mm 0}.resume-overview .job li{line-height:1.5}.resume .card{padding:3mm}.resume .chips{margin:2mm 0}.resume .job{padding:1.5mm 0}

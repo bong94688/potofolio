@@ -51,6 +51,7 @@ const resume = [
    ${section('핵심 기술',profile.skills.map(s=>`<div class="overview-line"><b>${esc(s.category)}</b><p>${esc(s.items)}</p></div>`).join(''))}
    ${section('학력',profile.education.map(e=>`<div class="overview-line"><b>${esc(e.school)}</b><p>${esc(e.major)} · <strong>${esc(e.status)}</strong></p></div>`).join(''))}
    ${section('자격',`<p class="compact-copy">${esc(profile.certification)}</p>`)}
+   ${section('병역',`<p class="compact-copy">${esc(profile.militaryService)}</p>`)}
    ${section('수상',profile.awards.map(a=>`<div class="overview-award"><b>${esc(a.title)}</b><p>${esc(a.result)} · ${esc(a.date)}</p></div>`).join(''))}
    ${section('진행 프로젝트',profile.activeProjects.map(p=>`<div class="resume-project-line"><b>${esc(p.title)}</b><span>${esc(p.tags.join(' · '))}</span><a href="${p.url}">${p.url}</a></div>`).join(''))}
    </div>`,

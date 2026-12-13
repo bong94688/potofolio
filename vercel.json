@@ -1,3 +1,20 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/documents/sim-bonggyo-resume.pdf",
+      "destination": "/documents/sim-bonggyo-resume-20261214.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/documents/sim-bonggyo-portfolio.pdf",
+      "destination": "/documents/sim-bonggyo-portfolio-20261214.pdf",
+      "permanent": false
+    }
+  ]
 }

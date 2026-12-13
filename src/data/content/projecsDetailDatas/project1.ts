@@ -1,11 +1,12 @@
+import profile from '../../professionalProfile.json';
 import { getImageUrl } from '../../../utils/assets';
 export const project1 = {
   name: 'goguma',
   pointcolor: 'before:bg-[#7c29a7]',
   title: '아이쇼핑 프로젝트',
   subtext:
-    '시각장애인을 위한 맞춤형 오프라인 쇼핑 지원 서비스로, 국민행복서비스발굴대회 대상(보건복지부 장관상)과 범정부 공공데이터 활용 창업경진대회 왕중왕전 최우수상(국무총리상)을 수상한 프로젝트입니다. 사용자 인증, 설정 저장, 상품·매대 인식 결과 처리와 자연어 안내를 연결했습니다.',
-  data: '2023.05 - 2023.11 약 6개월',
+    '시각장애인을 위한 맞춤형 오프라인 쇼핑 지원 서비스로, 국민행복서비스발굴대회 대상(보건복지부 장관상)과 범정부 공공데이터 활용 창업경진대회 왕중왕전 최우수상(국무총리상)을 팀으로 수상한 창업 프로젝트입니다. 사용자 인증, 설정 저장, 상품·매대 인식 결과 처리와 자연어 안내를 연결했습니다.',
+  data: profile.startupProject.period,
   team: 'Backend / AI',
   tag: ['SpringBoot', 'React','Flask','ncp','AI'],
   giturl: 'https://github.com/eye-I-shopping/eye-I-Shopping',

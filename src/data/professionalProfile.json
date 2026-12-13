@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026.12.12",
+  "updatedAt": "2026.12.14",
   "name": "심봉교",
   "englishName": "SIM BONGGYO",
   "role": "Java · Spring Backend Developer",
@@ -144,7 +144,7 @@
       "id": "whisky",
       "title": "위스키다모아",
       "subtitle": "수집 데이터를 가격 비교 경험으로",
-      "period": "개발·개선 진행 중",
+      "period": "2026.02 — 진행 중",
       "url": "https://whisky-app-vert.vercel.app",
       "github": "https://github.com/bit-O-study/whisky_app",
       "summary": "여러 판매처의 주류 정보를 수집해 상품 검색, 조건별 필터, 판매처별 가격 비교를 제공하는 서비스입니다. 데이터 수집과 카탈로그 조회 경로를 분리해 관리합니다.",
@@ -187,7 +187,7 @@
     {
       "period": "2026.03 — 현재",
       "company": "(주)이엘온소프트",
-      "role": "금융기술지원팀 · 정규직",
+      "role": "금융기술지원1팀 · 대리 · 정규직",
       "stacks": [
         "java",
         "spring",
@@ -212,12 +212,13 @@
       ],
       "context": "변경되는 제재·PEP 데이터와 금융 업무 규칙에 대응",
       "result": "스크리닝 조회와 결과 관리 화면 기능 추가·개선",
-      "evidence": "구현 내용: 수집 파서, 변경분 반영 로직, 스크리닝 조회·결과 관리 기능"
+      "evidence": "구현 내용: 수집 파서, 변경분 반영 로직, 스크리닝 조회·결과 관리 기능",
+      "resumeSummary": "AML·FATCA/CRS·책무구조도 개발 및 WLF 고도화"
     },
     {
       "period": "2025.02 — 2026.03",
       "company": "(주)파츠몰",
-      "role": "전산팀 · Web Full-Stack Developer · 정규직",
+      "role": "전산팀 · 프로 · Web Full-Stack Developer · 정규직",
       "stacks": [
         "spring",
         "react"
@@ -239,12 +240,13 @@
       ],
       "context": "이벤트 동시 접속자 1만 명 초과 시 서버 과부하 발생",
       "result": "대기 순서와 토큰 검증에 따른 서비스 진입 제어 구현",
-      "evidence": "구현 내용: FIFO 대기열, Wait Token 검증, 폴링·진입 간격 설정"
+      "evidence": "구현 내용: FIFO 대기열, Wait Token 검증, 폴링·진입 간격 설정",
+      "resumeSummary": "ERP·정비·결제 모듈 개발 및 Redis 대기열 구현"
     },
     {
       "period": "2023.11 — 2024.12",
       "company": "(주)아이페이지온",
-      "role": "OSS 개발팀 · Backend Developer · 정규직",
+      "role": "OSS 개발팀 · 팀원 · Backend Developer · 정규직",
       "stacks": [
         "spring",
         "thymeleaf"
@@ -265,35 +267,8 @@
       ],
       "context": "전체 초기화 중심의 운영 기능을 대상 단위로 세분화",
       "result": "클러스터·컴포넌트·호스트별 초기화 기능 구현",
-      "evidence": "구현 내용: 대상별 초기화 기능, CLI 블록, Parent–Child 데이터 모델"
-    },
-    {
-      "period": "2023.01 — 2023.11",
-      "company": "아이쇼핑",
-      "role": "Startup Team · Co-Founder / Backend Lead · 정규직",
-      "stacks": [
-        "spring",
-        "flask",
-        "ncp",
-        "ai"
-      ],
-      "items": [
-        "시각장애인을 위한 AI 기반 오프라인 쇼핑 지원 서비스 개발",
-        "GPT 기반 안내 문장 생성과 사용자 설정 데이터 변환·저장 로직 개선",
-        "Spring Security 기반 Device ID 연계 인증, 상품·매대 인식 결과 처리 API 개발"
-      ],
-      "overview": "시각장애인 쇼핑 지원 서비스의 백엔드와 AI 연계를 담당했습니다. 인증·사용자 설정·인식 결과 API와 GPT 안내 문장을 연결했습니다.",
-      "timelineLabel": "AI 쇼핑 지원",
-      "outcome": "국무총리상 · 최우수상",
-      "flow": [
-        "기기 인증",
-        "상품·매대 인식",
-        "사용자 설정 반영",
-        "GPT 안내"
-      ],
-      "context": "시각장애인의 오프라인 상품 탐색과 안내를 지원",
-      "result": "국민행복서비스발굴대회 대상 · 범정부 왕중왕전 최우수상",
-      "evidence": "수상 내역: 보건복지부 장관상 · 국무총리상 / 공개 프로젝트 저장소"
+      "evidence": "구현 내용: 대상별 초기화 기능, CLI 블록, Parent–Child 데이터 모델",
+      "resumeSummary": "EMS 운영 제어 및 대상별 초기화 기능 구현"
     }
   ],
   "education": [
@@ -317,16 +292,16 @@
     {
       "date": "2023.10",
       "title": "범정부 공공데이터 활용 창업경진대회 왕중왕전",
-      "result": "최우수상 · 국무총리상"
+      "result": "최우수상 · 국무총리상 · 팀 수상"
     },
     {
       "date": "2023.09",
       "title": "국민행복서비스발굴대회",
-      "result": "대상 · 보건복지부 장관상"
+      "result": "대상 · 보건복지부 장관상 · 팀 수상"
     }
   ],
   "training": [
-    "네이버 클라우드 교육 수료",
+    "네이버클라우드·비트캠프 클라우드 교육",
     "구로청년이룸 ‘코-취’ 우수 수료",
     "원티드 프리온보딩 백엔드 인턴십 수료"
   ],
@@ -392,5 +367,34 @@
     "database": "서버당 DB 1개 및 DB 이중화",
     "source": "사용자 제공 구조 설명 · 2026.12.12"
   },
-  "militaryService": "육군 병장 만기제대"
+  "militaryService": "육군 병장 만기전역 · 2019.05 — 2020.12",
+  "startupProject": {
+    "period": "2023.01 — 2023.11",
+    "company": "아이쇼핑",
+    "role": "창업 프로젝트 · 백엔드 개발 / AI 연동",
+    "stacks": [
+      "spring",
+      "flask",
+      "ncp",
+      "ai"
+    ],
+    "items": [
+      "시각장애인을 위한 AI 기반 오프라인 쇼핑 지원 서비스 개발",
+      "GPT 기반 안내 문장 생성과 사용자 설정 데이터 변환·저장 로직 개선",
+      "Spring Security 기반 Device ID 연계 인증, 상품·매대 인식 결과 처리 API 개발"
+    ],
+    "overview": "시각장애인 쇼핑 지원 서비스의 백엔드와 AI 연계를 담당했습니다. 인증·사용자 설정·인식 결과 API와 GPT 안내 문장을 연결했습니다.",
+    "timelineLabel": "AI 쇼핑 지원",
+    "outcome": "국무총리상 · 최우수상",
+    "flow": [
+      "기기 인증",
+      "상품·매대 인식",
+      "사용자 설정 반영",
+      "GPT 안내"
+    ],
+    "context": "시각장애인의 오프라인 상품 탐색과 안내를 지원",
+    "result": "팀 수상: 국민행복서비스발굴대회 대상 · 범정부 왕중왕전 최우수상",
+    "evidence": "수상 내역: 보건복지부 장관상 · 국무총리상 / 공개 프로젝트 저장소"
+  },
+  "documentVersion": "20261214"
 }

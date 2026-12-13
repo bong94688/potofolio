@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Readme, About, Skills, Work, Career, Contact } from './panels';
 import { socialLink, EMAILL } from '../../utils/constant/constant';
 import Documents from './Documents';
@@ -15,7 +15,7 @@ const FILES: FileDef[] = [
   { id: 'skills.json', ext: 'json', label: '기술 스택' },
   { id: 'work.tsx', ext: 'tsx', label: '프로젝트' },
   { id: 'career.log', ext: 'log', label: '경력 · 학력' },
-  { id: 'documents.pdf', ext: 'pdf', label: '이력서 · 포트폴리오 다운로드' },
+  { id: 'documents.pdf', ext: 'pdf', label: '문서 다운로드' },
   { id: 'contact.sh', ext: 'sh', label: '연락처' },
 ];
 
@@ -35,63 +35,13 @@ function FileIcon({ ext }: { ext: string }) {
   );
 }
 
-/* 하단 통합 터미널 — 타이핑 효과 */
-function TerminalBar() {
-  const seq = [
-    { cmd: 'whoami', out: '심봉교 — 금융 시스템 Backend · Full-Stack Developer' },
-    { cmd: 'cat rule.md', out: '규칙은 문서로, 검수는 AI로, 판단은 사람이.' },
-    { cmd: 'ai pipeline --status', out: '구현 → 검수보고서 → 테스트 → 완료보고서 ✓' },
-  ];
-  const [i, setI] = useState(0);
-  const [typed, setTyped] = useState('');
-  const [phase, setPhase] = useState<'cmd' | 'out'>('cmd');
-  const tick = useRef(0);
-
-  useEffect(() => {
-    const full = seq[i].cmd;
-    if (typed.length < full.length) {
-      const t = setTimeout(() => setTyped(full.slice(0, typed.length + 1)), 55);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => setPhase('out'), 350);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [typed, i]);
-
-  useEffect(() => {
-    if (phase !== 'out') return;
-    const t = setTimeout(() => {
-      tick.current += 1;
-      setPhase('cmd');
-      setTyped('');
-      setI((p) => (p + 1) % seq.length);
-    }, 2200);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase]);
-
-  return (
-    <div className="shrink-0 border-t border-ide-line bg-ide-side/80 px-4 py-2.5 font-mono text-[12.5px]">
-      <div className="flex items-center gap-2">
-        <span className="text-syn-str">➜</span>
-        <span className="text-syn-fn">~/portfolio</span>
-        <span className="text-ide-dim">$</span>
-        <span className="text-ide-text">{typed}</span>
-        {phase === 'cmd' && <span className="inline-block w-2 h-4 bg-accent2 animate-blink align-middle" />}
-      </div>
-      {phase === 'out' && (
-        <div className="mt-1 pl-5 text-ide-dim animate-fade-up">{seq[i].out}</div>
-      )}
-    </div>
-  );
-}
-
 export default function IdeApp() {
   const [active, setActive] = useState('README.md');
   const [tabs, setTabs] = useState<string[]>(['README.md']);
 
   const openFile = (id: string) => {
     setActive(id);
+    document.getElementById('portfolio-panel')?.scrollTo({top:0});
     setTabs((prev) => (prev.includes(id) ? prev : [...prev, id]));
   };
 
@@ -170,7 +120,7 @@ export default function IdeApp() {
                         }`}
                       >
                         <FileIcon ext={f.ext} />
-                        <span className="truncate">{f.id}</span>
+                        <span className="text-left"><span className="block">{f.label}</span><span className="block text-[10px] opacity-60">{f.id}</span></span>
                         {active === f.id && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-grad" />}
                       </button>
                     </li>
@@ -188,7 +138,7 @@ export default function IdeApp() {
           <div className="flex-1 flex flex-col min-w-0">
 
             {/* 모바일 파일 스트립 */}
-            <div className="md:hidden flex gap-1 overflow-x-auto scroll-thin bg-ide-bar border-b border-ide-line px-2 py-2">
+            <div className="md:hidden grid grid-cols-3 gap-1 bg-ide-bar border-b border-ide-line px-2 py-2">
               {FILES.map((f) => (
                 <button
                   key={f.id}
@@ -201,7 +151,7 @@ export default function IdeApp() {
                   }`}
                 >
                   <FileIcon ext={f.ext} />
-                  {f.id}
+                  {f.label}
                 </button>
               ))}
             </div>
@@ -221,7 +171,7 @@ export default function IdeApp() {
                   >
                     {active === id && <span className="absolute top-0 left-0 h-[2px] w-full bg-grad" />}
                     <FileIcon ext={f.ext} />
-                    <span>{id}</span>
+                    <span>{f.label}</span>
                     <span
                       onClick={(e) => closeTab(e, id)}
                       className="ml-1 w-4 h-4 grid place-items-center rounded text-ide-dim opacity-0 group-hover:opacity-100 hover:bg-ide-line transition-opacity"
@@ -234,21 +184,21 @@ export default function IdeApp() {
             </div>
 
             {/* 콘텐츠 */}
-            <div className="flex-1 overflow-y-auto scroll-thin bg-ide-window text-ide-text">
+            <div id="portfolio-panel" className="flex-1 overflow-y-auto scroll-thin bg-ide-window text-ide-text">
               {renderPanel(active)}
             </div>
           </div>
         </div>
 
         {/* 터미널 */}
-        <TerminalBar />
+
 
         {/* 상태바 */}
         <div className="shrink-0 flex items-center gap-4 h-7 px-4 bg-grad text-[11px] text-white/90 font-medium">
-          <span className="flex items-center gap-1">⎇ main*</span>
+          <span className="flex items-center gap-1">Backend</span>
           <span className="opacity-80">{EMAILL}</span>
-          <span className="ml-auto opacity-80">UTF-8</span>
-          <span className="opacity-80">TSX</span>
+
+
           <span className="opacity-80">© 2026 심봉교</span>
         </div>
       </div>

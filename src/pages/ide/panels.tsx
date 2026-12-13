@@ -71,8 +71,7 @@ export function Readme({ onOpen }: { onOpen: (id: string) => void }) {
               onClick={() => onOpen(id)}
               className="group rounded-md border border-ide-line bg-ide-window px-3 py-2 hover:border-accent/60 hover:bg-ide-active transition-colors"
             >
-              <span className="text-syn-fn group-hover:text-accent2 transition-colors">{id}</span>
-              <span className="text-ide-dim"> — {label}</span>
+              <span className="text-syn-fn group-hover:text-accent2 transition-colors">{label}</span>
             </button>
           ))}
         </div>
@@ -187,12 +186,12 @@ export function Work() {
       <p className="text-xs text-accent2">CAREER PROJECTS</p>
       <h2 className="mt-2 text-3xl font-bold text-ide-text">회사별 프로젝트</h2><p className="mt-3 mb-6 text-sm leading-7 text-ide-dim">재직 기간, 담당 업무와 구현 결과를 정리했습니다.</p><figure className="mb-6 overflow-x-auto rounded-2xl bg-white p-4"><img src={import.meta.env.BASE_URL+'documents/assets/career-timeline.svg'} alt="회사별 재직 기간을 나타낸 경력 연표" className="w-full min-w-[680px]"/><figcaption className="mt-2 text-xs text-slate-600">재직 월 기준 · 작은 화면에서는 좌우로 이동할 수 있습니다.</figcaption></figure><nav aria-label="회사별 사례 이동" className="mb-8 flex flex-wrap gap-2">{profile.careers.map((c,i)=><a key={c.company} href={'#company-'+i} className="rounded-full bg-ide-active px-4 py-2 text-sm text-ide-text hover:text-accent2">{c.company.replace('(주)','')} ↓</a>)}</nav>
       <div className="space-y-6 mb-10">{profile.careers.map((company,index)=><article key={company.company} id={"company-"+index} className="scroll-mt-5 rounded-2xl bg-ide-bar/50 p-5 md:p-8"><p className="text-xs text-accent2">{company.period} · {company.role}</p><h3 className="mt-2 text-xl font-bold text-ide-text">{company.company}</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-ide-dim">{company.overview}</p><div className="mt-5 grid gap-4 md:grid-cols-2"><div><p className="text-xs font-bold text-accent2">업무 배경</p><p className="mt-2 text-sm leading-7 text-ide-text">{company.context}</p></div><div className="rounded-xl bg-accent2/10 p-4"><p className="text-xs font-bold text-accent2">구현 결과</p><p className="mt-2 text-base font-bold leading-7 text-ide-text">{company.result}</p></div></div><figure className="mt-5 overflow-x-auto rounded-xl bg-white p-2"><img src={import.meta.env.BASE_URL+'documents/assets/career-process-'+index+'.svg'} alt={company.company+' 주요 구현 흐름 개념도'} className="w-full min-w-[560px]" loading="lazy"/></figure><p className="mt-2 text-xs leading-6 text-ide-dim">주요 구현 흐름 개념도 · {company.evidence}</p><details className="mt-5 rounded-lg bg-ide-window/50 p-4"><summary className="cursor-pointer text-sm font-bold text-ide-text">담당 업무 자세히 보기</summary><ul className="mt-3 space-y-2">{company.items.map(item=><li key={item} className="text-sm leading-7 text-ide-dim">· {item}</li>)}</ul></details>{index===2&&<div className="mt-5"><a href={`${import.meta.env.BASE_URL}documents/assets/ipageon-ems.svg`} target="_blank" rel="noreferrer" className="block rounded-lg bg-white p-3"><img src={`${import.meta.env.BASE_URL}documents/assets/ipageon-ems.svg`} alt="아이페이지온 MSA 기반 EMS 구조도" className="w-full" loading="lazy"/></a><p className="mt-2 text-xs text-ide-dim">EMS 구조 개념도 · 클릭하면 크게 볼 수 있습니다.</p><div className="mt-4 grid gap-2 sm:grid-cols-2">{profile.emsArchitecture.blocks.map(block=><p key={block.name} className="text-xs leading-6 text-ide-dim"><strong className="text-accent2">{block.name}</strong> · {block.role}</p>)}</div></div>}{index===1&&<div className="mt-5"><div className="grid grid-cols-2 gap-4 max-w-lg">{['partzone-service','partzone-repair'].map((id,i)=><figure key={id}><img src={`${import.meta.env.BASE_URL}documents/assets/${id}.png`} alt={i===0?'파트존 공개 정비 서비스 목록':'파트존 공개 정비소 검색'} className="rounded-lg w-full" loading="lazy"/><figcaption className="mt-2 text-xs text-ide-dim">{i===0?'정비 서비스 목록':'주변 정비소 검색'}</figcaption></figure>)}</div><p className="mt-3 text-xs leading-6 text-ide-dim">공개 모바일 웹 · 2026.12.12 캡처. 현재 서비스 화면이며 재직 당시 버전과 다를 수 있습니다. ERP 내부·로그인 후 결제 화면은 제외했습니다.</p><a href="https://www.partzone.co.kr" target="_blank" rel="noreferrer" className="text-xs text-accent2 underline">파트존 공개 서비스 ↗</a></div>}{index===0&&<div className="mt-5 grid gap-3 md:grid-cols-2">{profile.domains.map(domain=><div key={domain.id} className="rounded-lg border border-accent2/20 p-4"><h4 className="text-sm font-bold text-accent2">{domain.code} · {domain.name}</h4><p className="mt-2 text-xs leading-6 text-ide-dim">{domain.summary}</p></div>)}</div>}</article>)}</div>
-      <h2 className="text-lg font-bold text-ide-text mb-4">개인 · 팀 프로젝트</h2>
+      <article className="mb-8 rounded-xl border border-ide-line p-5"><p className="text-xs text-accent2">창업 프로젝트 · {profile.startupProject.period}</p><h2 className="mt-2 text-xl font-bold">아이쇼핑</h2><p className="mt-3 text-sm leading-7 text-ide-dim">{profile.startupProject.overview}</p><p className="mt-3 text-sm text-accent2">{profile.startupProject.result}</p><button onClick={() => openModal('goguma')} className="mt-4 text-sm underline">아이쇼핑 담당 업무 보기</button></article><h2 className="text-lg font-bold text-ide-text mb-4">개인 · 팀 프로젝트</h2>
       <p className="font-mono text-xs text-ide-dim mb-5">
-        <Cmt>// {projectData.length} projects · 클릭하여 상세 보기</Cmt>
+        <Cmt>// 서비스와 담당 구현 내용</Cmt>
       </p>
       <div className="grid gap-4 md:grid-cols-2">
-        {projectData.map((p) => (
+        {projectData.filter(p=>p.name!=='goguma').map((p) => (
           <div
             key={p.name}
             className="group rounded-xl border border-ide-line bg-ide-bar/50 p-5 hover:border-accent/50 hover:bg-ide-active transition-all flex flex-col gap-3"
@@ -275,21 +274,21 @@ export function Career() {
         <Cmt>// $ git log --career</Cmt>
       </p>
 
-      <figure className="mb-7 overflow-x-auto rounded-xl bg-white p-4"><img src={`${import.meta.env.BASE_URL}documents/assets/career-timeline.svg`} alt="회사별 재직 기간을 나타낸 경력 연표" className="w-full min-w-[680px]"/><figcaption className="mt-2 text-xs text-slate-600">재직 월 기준 경력 연표 · 작은 화면에서는 좌우로 이동할 수 있습니다.</figcaption></figure>
-      <h2 className="font-mono text-sm font-bold text-syn-key mb-4">## Career</h2>
+      <figure className="mb-7 overflow-x-auto rounded-xl bg-white p-4"><img src={`${import.meta.env.BASE_URL}documents/assets/career-timeline.svg`} alt="회사별 재직 기간을 나타낸 경력 연표" className="w-full min-w-[680px]"/><figcaption className="mt-2 text-xs text-slate-600">정규직 경력 연표 · 작은 화면에서는 좌우로 이동할 수 있습니다.</figcaption></figure>
+      <h2 className="font-mono text-sm font-bold text-syn-key mb-4">경력 · 정규직</h2>
       <ul>
         {[...careerData].reverse().map((c, i) => (
           <LogItem key={i} {...c} />
         ))}
       </ul>
 
-      <h2 className="font-mono text-sm font-bold text-syn-key mt-8 mb-4">## Education & Training</h2>
+      <h2 className="font-mono text-sm font-bold text-syn-key mt-8 mb-4">학력 · 교육</h2>
       <ul>
         {recordData.map((r, i) => (
           <LogItem key={i} {...r} />
         ))}
       </ul>
-      <h2 className="font-mono text-sm font-bold text-syn-key mt-8 mb-4">## Awards & Certification</h2>
+      <h2 className="font-mono text-sm font-bold text-syn-key mt-8 mb-4">수상 · 자격</h2>
       <div className="space-y-4 text-sm text-ide-dim">{profile.awards.map(award => <p key={award.title}><span className="text-accent2">{award.date}</span> · {award.title}<br /><span className="text-ide-text">{award.result}</span></p>)}<p>{profile.certification}</p></div>
       <div className="mt-8"><DownloadLinks /></div>
     </div>
